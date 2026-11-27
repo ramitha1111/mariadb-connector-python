@@ -51,6 +51,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
       # setup.py reads the Connector/C configuration through mariadb_config at
       # import time, so the development files are needed even to pack an sdist.
       - name: Install MariaDB Connector/C development files
